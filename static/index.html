@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>flytrap · ataques en vivo</title>
+  <meta name="description" content="Honeypot SSH: ataques reales en tiempo real, mapa y sonificación.">
+  <meta name="theme-color" content="#08090a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff4d5e'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23ff4d5e' stroke-opacity='.4' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><i></i></span>
+      <span class="brand-name">fly<span class="dim">trap</span></span>
+      <span class="divider" aria-hidden="true"></span>
+      <span class="mono dim small" id="server-label">srv-prod-01</span>
+    </div>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#mapa">Mapa</a>
+      <a href="#sesiones">Sesiones</a>
+      <a href="#estadisticas">Estadísticas</a>
+      <a href="#comandos">Comandos</a>
+      <a href="#familias">Patrones</a>
+    </nav>
+    <div class="actions">
+      <span class="threat" id="threat" data-level="calm" title="Nivel de amenaza en este momento (también cambia la música)">
+        <span class="threat-k">Amenaza</span>
+        <span class="threat-bar" aria-hidden="true"><i id="threat-fill"></i></span>
+        <b id="threat-label">Calma</b>
+      </span>
+      <span class="status" id="status" data-state="connecting"><i></i><span id="status-text">Conectando</span></span>
+      <button class="btn" id="btn-sound" type="button" aria-pressed="false">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="sound-label">Activar sonido</span>
+      </button>
+      <button class="btn ghost" id="btn-qr" type="button" aria-label="Mostrar código QR">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm11-2h2v2h-2v-2zm-3 0h2v3h-2v-3zm3 3h2v2h2v3h-3v-2h-1v-3zm-3 3h2v2h-2v-2zm6-6h2v3h-2v-3z"/></svg>
+        <span class="hide-sm">Abrir en el celular</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow mono"><span class="dot live"></span>Honeypot SSH + Telnet · <span id="hero-region">Azure</span></p>
+      <h1>Ataques reales, <span class="muted">en tiempo real.</span></h1>
+      <p class="lede">Un servidor que finge ser vulnerable. Cada intento de intrusión aparece en el mapa, suena como una nota y queda grabado para verlo de nuevo.</p>
+    </section>
+
+    <section class="block" aria-labelledby="h-resumen">
+      <div class="block-head">
+        <span class="block-n mono">01</span>
+        <h2 id="h-resumen">Resumen</h2>
+        <p class="block-sub">Totales desde que la trampa está en línea</p>
+      </div>
+      <dl class="stats" id="stats">
+        <div class="stat" style="--sc:var(--c-connect)"><dt>Sesiones</dt><dd data-k="sessions">0</dd><span class="delta" data-d="sessions"></span><p class="stat-def">Conexiones abiertas hacia la trampa</p></div>
+        <div class="stat" style="--sc:var(--c-auth)"><dt>Intentos</dt><dd data-k="attempts">0</dd><span class="delta" data-d="attempts"></span><p class="stat-def">Contraseñas distintas que probaron (cada atacante cuenta una vez)</p></div>
+        <div class="stat" style="--sc:var(--c-login)"><dt>Accesos</dt><dd data-k="logins">0</dd><span class="delta" data-d="logins"></span><p class="stat-def">Cuentas que lograron abrir, sin contar repeticiones</p></div>
+        <div class="stat" style="--sc:var(--c-command)"><dt>Comandos</dt><dd data-k="commands">0</dd><span class="delta" data-d="commands"></span><p class="stat-def">Comandos distintos por atacante (un bot repitiendo cuenta una vez)</p></div>
+        <div class="stat" style="--sc:#7c84ff"><dt>IPs únicas</dt><dd data-k="unique_ips">0</dd><span class="delta" data-d="unique_ips"></span><p class="stat-def">Direcciones distintas que atacaron</p></div>
+        <div class="stat" style="--sc:#7cc7ff"><dt>Países</dt><dd data-k="countries">0</dd><span class="delta" data-d="countries"></span><p class="stat-def">Países desde donde llegaron los ataques</p></div>
+      </dl>
+    </section>
+
+    <div class="block-head">
+      <span class="block-n mono">02</span>
+      <h2>En vivo</h2>
+      <p class="block-sub">Cada punto es un atacante; las líneas van hacia la trampa</p>
+    </div>
+    <section class="grid-main">
+      <article class="card map-card" id="mapa">
+        <div id="map" role="img" aria-label="Mapa de ataques en vivo"></div>
+        <div class="map-overlay">
+          <div class="pill mono"><span class="dot live"></span><span id="rate">0</span> eventos/min</div>
+          <div class="pill mono" id="active-pill"><span id="active">0</span> sesiones activas</div>
+          <div class="map-mode" role="group" aria-label="Qué atacantes mostrar">
+            <button type="button" data-mode="recent" class="on">Últimos 50</button>
+            <button type="button" data-mode="all">Todos</button>
+          </div>
+        </div>
+        <div class="uptime" id="map-uptime" hidden>
+          <div><span class="uptime-k">En línea</span><b class="mono" id="up-time">—</b></div>
+          <div><span class="uptime-k">Atacantes</span><b class="mono" id="up-ips">—</b></div>
+          <div><span class="uptime-k">Ataques</span><b class="mono" id="up-total">—</b></div>
+          <div><span class="uptime-k">Por minuto</span><b class="mono" id="up-min">—</b></div>
+          <div><span class="uptime-k">Por hora</span><b class="mono" id="up-hour">—</b></div>
+        </div>
+        <div class="latest" id="latest" hidden></div>
+        <button class="map-expand" id="map-expand" type="button" aria-label="Agrandar mapa" title="Agrandar mapa">
+          <svg class="i-open" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          <svg class="i-close" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+          <span id="map-expand-label">Agrandar</span>
+        </button>
+        <div class="legend">
+          <span class="legend-title mono">Qué hizo cada atacante</span>
+          <ul class="mono">
+            <li><i style="--c:var(--c-connect)"></i>sólo se conectó</li>
+            <li><i style="--c:var(--c-auth)"></i>probó contraseñas</li>
+            <li><i style="--c:var(--c-login)"></i>logró entrar</li>
+            <li><i style="--c:var(--c-command)"></i>ejecutó comandos</li>
+            <li><i style="--c:var(--c-download)"></i>intentó instalar malware</li>
+          </ul>
+          <span class="legend-hint">Toca un punto para ver el detalle</span>
+        </div>
+      </article>
+
+      <article class="card feed-card">
+        <header class="card-head">
+          <h2><svg class="h-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h7"/></svg>Feed en vivo</h2>
+          <span class="mono dim small" id="feed-count">0</span>
+        </header>
+        <ol class="feed mono" id="feed" aria-live="off"></ol>
+      </article>
+    </section>
+
+    <div class="block-head">
+      <span class="block-n mono">03</span>
+      <h2>Qué hicieron</h2>
+      <p class="block-sub">Sesiones grabadas, contraseñas y países · toca una sesión para ver el replay</p>
+    </div>
+    <section class="grid-bottom">
+      <article class="card sessions-card" id="sesiones">
+        <header class="card-head">
+          <h2><svg class="h-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v11H4zM8 20h8M12 16v4M8 9l2 2-2 2M12 13h4"/></svg>Sesiones de atacantes</h2>
+          <span class="mono dim small" id="llm-info"></span>
+        </header>
+        <div class="s-filters" id="s-filters" role="tablist" aria-label="Filtrar sesiones">
+          <button type="button" data-f="access" role="tab">Lograron entrar <b></b></button>
+          <button type="button" data-f="all" role="tab">Todas <b></b></button>
+          <span class="s-sep" aria-hidden="true"></span>
+          <button type="button" data-f="r5" role="tab" style="--rc:#ff4d5e">Crítico <b></b></button>
+          <button type="button" data-f="r4" role="tab" style="--rc:#ff7a45">Alto <b></b></button>
+          <button type="button" data-f="r3" role="tab" style="--rc:#f5a524">Medio <b></b></button>
+          <button type="button" data-f="r12" role="tab" style="--rc:#3ddc97">Bajo <b></b></button>
+          <span class="s-sep" aria-hidden="true"></span>
+          <button type="button" data-f="interesting" role="tab" class="spark">✨ Interesantes <b></b></button>
+        </div>
+        <p class="s-filter-help" id="s-filter-help"></p>
+        <ul class="sessions" id="sessions"></ul>
+        <p class="empty" id="sessions-empty">Aún no hay intrusiones. Cuando un atacante entre, aquí verás qué hizo.</p>
+      </article>
+
+      <div class="side" id="estadisticas">
+        <article class="card">
+          <header class="card-head"><h2><svg class="h-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2"/></svg>Contraseñas más probadas</h2></header>
+          <ol class="bars mono" id="top-passwords"></ol>
+        </article>
+        <article class="card">
+          <header class="card-head"><h2><svg class="h-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.6 3.5 5.6 3.5 9s-1 6.4-3.5 9c-2.5-2.6-3.5-5.6-3.5-9s1-6.4 3.5-9z"/></svg>Países de origen</h2></header>
+          <ol class="bars" id="top-countries"></ol>
+        </article>
+      </div>
+    </section>
+
+    <div class="block-head">
+      <span class="block-n mono">04</span>
+      <h2>Qué buscaban</h2>
+      <p class="block-sub">Los comandos más repetidos, explicados</p>
+    </div>
+    <section class="card commands-card" id="comandos">
+      <header class="card-head">
+        <h2><svg class="h-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 17l6-5-6-5M12 19h8"/></svg>Comandos más usados <span class="dim">· qué buscan los atacantes</span></h2>
+        <span class="mono dim small">explicaciones prehechas</span>
+      </header>
+      <ol class="commands" id="top-commands"></ol>
+    </section>
+
+    <div class="block-head">
+      <span class="block-n mono">05</span>
+      <h2>Patrones</h2>
+      <p class="block-sub">Detrás de cientos de IPs hay pocas bandas · y atacan a ciertas horas</p>
+    </div>
+    <section class="grid-patterns">
+      <article class="card families-card" id="familias">
+        <header class="card-head">
+          <h2><svg class="h-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM5 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM10.5 9.5l-4 5M13.5 9.5l4 5"/></svg>Familias de botnets <span class="dim">· misma receta de comandos</span></h2>
+          <span class="mono dim small" id="families-count"></span>
+        </header>
+        <ol class="families" id="families"></ol>
+      </article>
+      <article class="card heat-card" id="horario">
+        <header class="card-head">
+          <h2><svg class="h-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg>¿A qué hora atacan?</h2>
+          <span class="mono dim small">día × hora</span>
+        </header>
+        <div class="heat-wrap">
+          <div class="heatmap" id="heatmap" role="img" aria-label="Mapa de calor de ataques por día y hora"></div>
+          <div class="heat-hours" id="heat-hours" aria-hidden="true"></div>
+          <p class="heat-summary" id="heat-summary"></p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p class="mono"><a href="api/blocklist.txt" target="_blank" rel="noopener">blocklist.txt</a> · lista negra pública de IPs atacantes</p>
+    </footer>
+  </main>
+
+  <dialog class="modal replay" id="replay">
+    <div class="modal-inner">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow mono" id="rp-eyebrow">Replay de sesión</p>
+          <h3 id="rp-title">—</h3>
+        </div>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar">✕</button>
+      </header>
+      <div class="rp-meta" id="rp-meta"></div>
+      <p class="rp-summary" id="rp-summary"></p>
+      <div class="terminal">
+        <div class="term-bar"><i></i><i></i><i></i><span class="mono" id="rp-term-title">root@srv-prod-01</span></div>
+        <pre class="term mono" id="rp-term"></pre>
+      </div>
+      <footer class="modal-foot">
+        <div class="seg" role="group" aria-label="Velocidad">
+          <button type="button" data-speed="1" class="on">1×</button>
+          <button type="button" data-speed="3">3×</button>
+          <button type="button" data-speed="10">10×</button>
+        </div>
+        <button class="btn ghost" type="button" id="rp-restart">Repetir</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="modal qr" id="qr">
+    <div class="modal-inner center">
+      <button class="icon-btn corner" type="button" data-close aria-label="Cerrar">✕</button>
+      <p class="eyebrow mono">Escanea para verlo en vivo</p>
+      <canvas id="qr-canvas" width="280" height="280"></canvas>
+      <p class="mono small dim" id="qr-url"></p>
+    </div>
+  </dialog>
+
+  <!-- Panel oculto: lo que esta página sabe de quien la abre (demo educativa, avisada previamente).
+       Se abre con triple clic en el logo, o con Shift+V. -->
+  <dialog class="modal visitors" id="visitors">
+    <div class="modal-inner">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow mono">Demo educativa · avisada previamente</p>
+          <h3 class="plain">Lo que esta página sabe de ustedes</h3>
+          <p class="v-note">Todo esto se obtuvo sólo por abrir el link, sin pedir ningún permiso. Las IPs se muestran recortadas y todo se borra solo en <span id="v-ttl">48</span> h.</p>
+        </div>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar">✕</button>
+      </header>
+      <div class="v-summary" id="v-summary"></div>
+      <div class="v-list" id="v-list"></div>
+      <footer class="modal-foot">
+        <span class="mono dim small" id="v-count"></span>
+        <button class="btn ghost" type="button" id="v-clear">Borrar todos los datos</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="static/commands.js"></script>
+  <script src="static/sound.js"></script>
+  <script src="static/app.js"></script>
+  <script src="static/visitors.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Caddy: HTTPS automático (Let's Encrypt) delante de flytrap.
+# SITE_ADDRESS = dominio que apunta a la VM, p. ej. 52-237-165-124.sslip.io (gratis, sin registrar nada).
+{
+	admin off
+}
+
+{$SITE_ADDRESS} {
+	encode gzip
+	header {
+		defer
+		Server "nginx/1.18.0 (Ubuntu)"
+		-Via
+		Strict-Transport-Security "max-age=31536000"
+	}
+	reverse_proxy flytrap:8000
+}
+
+# Cualquier otro acceso por HTTP (p. ej. la IP sola): la misma app, que muestra la página de nginx.
+http:// {
+	header {
+		defer
+		Server "nginx/1.18.0 (Ubuntu)"
+		-Via
+	}
+	reverse_proxy flytrap:8000
+}

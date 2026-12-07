@@ -1,0 +1,11 @@
+data/
+.env
+.git/
+**/__pycache__/
+*.pyc
+tests/
+deploy/
+README.md
+caddy/
+respaldos/
+scripts/.demo_token

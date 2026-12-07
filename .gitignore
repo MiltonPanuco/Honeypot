@@ -1,0 +1,9 @@
+data/
+.env
+__pycache__/
+*.pyc
+.venv/
+caddy/
+respaldos/
+.demo_token
+scripts/.demo_token

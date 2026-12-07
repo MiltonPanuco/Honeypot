@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+      .mono { font-family: 'JetBrains Mono', Consolas, monospace; }
+      .t1 { font-size: 20px; font-weight: 600; fill: #f7f8f8; }
+      .t2 { font-size: 15px; fill: #b4b8bf; }
+      .t3 { font-size: 13px; fill: #8a8f98; }
+      .lbl { font-size: 12px; letter-spacing: .12em; fill: #8a8f98; font-weight: 500; }
+      .card { fill: #111214; stroke: rgba(255,255,255,.10); stroke-width: 1.2; }
+      .box  { fill: none; stroke: rgba(255,255,255,.14); stroke-width: 1.2; }
+    </style>
+    <radialGradient id="glow" cx="30%" cy="0%" r="70%">
+      <stop offset="0" stop-color="#7c84ff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#7c84ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="rgba(255,255,255,.045)"/>
+    </pattern>
+    <marker id="aRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff4d5e"/></marker>
+    <marker id="aGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8f98"/></marker>
+    <marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3ddc97"/></marker>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c84ff"/></marker>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="1600" height="900" fill="#08090a"/>
+  <rect width="1600" height="900" fill="url(#dots)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <!-- Título -->
+  <g transform="translate(60,62)">
+    <circle cx="9" cy="-9" r="9" fill="#ff4d5e" opacity=".25"/>
+    <circle cx="9" cy="-9" r="4.5" fill="#ff4d5e"/>
+    <text x="30" y="0" font-size="30" font-weight="700" fill="#f7f8f8" letter-spacing="-0.5">fly<tspan fill="#8a8f98">trap</tspan></text>
+    <text x="0" y="36" class="t2">Un servidor señuelo en la nube que finge ser vulnerable, atrae atacantes reales y registra todo lo que hacen.</text>
+  </g>
+
+  <!-- ===================== ATACANTES ===================== -->
+  <text x="60" y="178" class="lbl mono">INTERNET · CUALQUIER PAÍS</text>
+  <rect x="60" y="192" width="320" height="420" rx="16" class="card"/>
+  <text x="84" y="230" class="t1">Atacantes reales</text>
+  <text x="84" y="254" class="t3">Nadie los invita: escanean internet solos</text>
+
+  <g transform="translate(84,284)">
+    <rect width="272" height="66" rx="10" fill="#16171a" stroke="rgba(255,255,255,.06)"/>
+    <circle cx="22" cy="33" r="6" fill="#f5a524"/>
+    <text x="40" y="29" font-size="15" font-weight="600" fill="#f7f8f8">Fuerza bruta</text>
+    <text x="40" y="49" class="t3">prueban miles de contraseñas</text>
+  </g>
+  <g transform="translate(84,360)">
+    <rect width="272" height="66" rx="10" fill="#16171a" stroke="rgba(255,255,255,.06)"/>
+    <circle cx="22" cy="33" r="6" fill="#e64bd6"/>
+    <text x="40" y="29" font-size="15" font-weight="600" fill="#f7f8f8">Botnets (tipo Mirai)</text>
+    <text x="40" y="49" class="t3">buscan máquinas para reclutar</text>
+  </g>
+  <g transform="translate(84,436)">
+    <rect width="272" height="66" rx="10" fill="#16171a" stroke="rgba(255,255,255,.06)"/>
+    <circle cx="22" cy="33" r="6" fill="#3ddc97"/>
+    <text x="40" y="29" font-size="15" font-weight="600" fill="#f7f8f8">Mineros de cripto</text>
+    <text x="40" y="49" class="t3">quieren usar tu CPU</text>
+  </g>
+  <g transform="translate(84,512)">
+    <rect width="272" height="66" rx="10" fill="#16171a" stroke="rgba(255,255,255,.06)"/>
+    <circle cx="22" cy="33" r="6" fill="#7cc7ff"/>
+    <text x="40" y="29" font-size="15" font-weight="600" fill="#f7f8f8">Humanos</text>
+    <text x="40" y="49" class="t3">exploran y roban credenciales</text>
+  </g>
+
+  <!-- ===================== AZURE / VM / CONTENEDOR ===================== -->
+  <text x="470" y="178" class="lbl mono">MICROSOFT AZURE · NORTH CENTRAL US</text>
+  <rect x="470" y="192" width="660" height="560" rx="18" fill="rgba(124,132,255,.035)" stroke="rgba(124,132,255,.35)" stroke-width="1.2"/>
+  <text x="494" y="224" font-size="15" font-weight="600" fill="#c9ccff">Máquina virtual Ubuntu · aislada, sin datos reales</text>
+
+  <rect x="494" y="242" width="612" height="414" rx="14" fill="#0d0e10" stroke="rgba(255,255,255,.12)" stroke-dasharray="5 5"/>
+  <text x="516" y="270" class="mono" font-size="12" fill="#8a8f98">CONTENEDOR DOCKER  flytrap  · sin privilegios · sólo lectura</text>
+
+  <!-- 1. SSH falso -->
+  <rect x="516" y="290" width="270" height="140" rx="12" class="card" stroke="rgba(255,77,94,.45)"/>
+  <text x="536" y="320" class="mono" font-size="12" fill="#ff4d5e">01</text>
+  <text x="536" y="346" class="t1">SSH falso</text>
+  <text x="536" y="372" class="t3">Se presenta como OpenSSH de Ubuntu</text>
+  <text x="536" y="392" class="t3">Deja entrar con contraseñas débiles</text>
+  <text x="536" y="412" class="t3">(123456, admin, root…)</text>
+
+  <!-- 2. Terminal falsa -->
+  <rect x="814" y="290" width="270" height="140" rx="12" class="card" stroke="rgba(61,220,151,.45)"/>
+  <text x="834" y="320" class="mono" font-size="12" fill="#3ddc97">02</text>
+  <text x="834" y="346" class="t1">Terminal falsa</text>
+  <text x="834" y="372" class="t3">Archivos simulados de un servidor</text>
+  <text x="834" y="392" class="t3">Credenciales cebo (honeytokens)</text>
+  <text x="834" y="412" class="t3">Los comandos sólo se simulan</text>
+  <path d="M786,360 L810,360" stroke="#8a8f98" stroke-width="1.6" marker-end="url(#aGray)"/>
+
+  <!-- 3. Registro y análisis -->
+  <rect x="516" y="460" width="568" height="96" rx="12" class="card"/>
+  <text x="536" y="490" class="mono" font-size="12" fill="#f5a524">03</text>
+  <text x="536" y="516" class="t1">Registro y análisis</text>
+  <text x="536" y="540" class="t3">País · contraseñas · comandos · descargas · ¿bot o humano? · riesgo 1–5</text>
+  <path d="M651,430 L651,456" stroke="#8a8f98" stroke-width="1.6" marker-end="url(#aGray)"/>
+  <path d="M949,430 L949,456" stroke="#8a8f98" stroke-width="1.6" marker-end="url(#aGray)"/>
+
+  <!-- 4. BD y 5. Web -->
+  <rect x="516" y="580" width="270" height="60" rx="12" class="card"/>
+  <text x="536" y="616" font-size="16" font-weight="600" fill="#f7f8f8">Base de datos</text>
+  <text x="766" y="616" text-anchor="end" class="mono" font-size="12" fill="#8a8f98">SQLite</text>
+  <rect x="814" y="580" width="270" height="60" rx="12" class="card" stroke="rgba(124,132,255,.5)"/>
+  <text x="834" y="616" font-size="16" font-weight="600" fill="#f7f8f8">Servidor web</text>
+  <text x="1064" y="616" text-anchor="end" class="mono" font-size="12" fill="#7c84ff">puerto 80</text>
+  <path d="M651,556 L651,576" stroke="#8a8f98" stroke-width="1.6" marker-end="url(#aGray)"/>
+  <path d="M786,610 L810,610" stroke="#8a8f98" stroke-width="1.6" marker-end="url(#aGray)"/>
+
+  <!-- SSH real (admin) -->
+  <rect x="494" y="672" width="612" height="62" rx="12" fill="#0d0e10" stroke="rgba(255,255,255,.12)"/>
+  <text x="516" y="699" font-size="15" font-weight="600" fill="#f7f8f8">SSH real de administración</text>
+  <text x="516" y="719" class="t3">Puerto 22222 · sólo con llave · separado de la trampa</text>
+
+  <!-- Flecha de ataque -->
+  <path d="M380,360 L512,360" stroke="#ff4d5e" stroke-width="7" opacity=".35" filter="url(#soft)"/>
+  <path d="M380,360 L512,360" stroke="#ff4d5e" stroke-width="2.4" marker-end="url(#aRed)"/>
+  <rect x="386" y="322" width="78" height="26" rx="13" fill="#1a0d10" stroke="rgba(255,77,94,.4)"/>
+  <text x="425" y="340" text-anchor="middle" class="mono" font-size="12" fill="#ff4d5e">SSH :22</text>
+
+  <!-- ===================== ADMINISTRADOR ===================== -->
+  <rect x="60" y="652" width="320" height="100" rx="16" class="card"/>
+  <text x="84" y="690" class="t1">Tú · administrador</text>
+  <text x="84" y="714" class="t3">Tu IP está excluida: nunca aparece</text>
+  <text x="84" y="733" class="t3">en el mapa ni en la lista negra</text>
+  <path d="M380,703 L490,703" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#aGray)"/>
+
+  <!-- ===================== SALIDAS ===================== -->
+  <text x="1220" y="178" class="lbl mono">LO QUE SE OBTIENE</text>
+
+  <rect x="1220" y="192" width="320" height="270" rx="16" class="card" stroke="rgba(124,132,255,.4)"/>
+  <text x="1244" y="230" class="t1">Dashboard en vivo</text>
+  <text x="1244" y="254" class="t3">Cualquiera lo abre con un QR</text>
+  <g class="t2" font-size="14">
+    <circle cx="1250" cy="287" r="3" fill="#7c84ff"/><text x="1264" y="292">Mapa con cada ataque llegando</text>
+    <circle cx="1250" cy="317" r="3" fill="#7c84ff"/><text x="1264" y="322">Feed en tiempo real</text>
+    <circle cx="1250" cy="347" r="3" fill="#7c84ff"/><text x="1264" y="352">Cada ataque suena como una nota</text>
+    <circle cx="1250" cy="377" r="3" fill="#7c84ff"/><text x="1264" y="382">Replay de lo que tecleó el atacante</text>
+    <circle cx="1250" cy="407" r="3" fill="#7c84ff"/><text x="1264" y="412">Comandos más usados, explicados</text>
+    <circle cx="1250" cy="437" r="3" fill="#7c84ff"/><text x="1264" y="442">Contraseñas y países top</text>
+  </g>
+
+  <rect x="1220" y="492" width="320" height="130" rx="16" class="card" stroke="rgba(61,220,151,.4)"/>
+  <text x="1244" y="530" class="t1">Lista negra pública</text>
+  <text x="1244" y="554" class="mono" font-size="13" fill="#3ddc97">/api/blocklist.txt</text>
+  <text x="1244" y="582" class="t3">IPs atacantes de los últimos 30 días;</text>
+  <text x="1244" y="602" class="t3">otros servidores la usan para bloquearlas</text>
+
+  <path d="M1084,600 C1150,600 1150,330 1216,330" fill="none" stroke="#7c84ff" stroke-width="2" marker-end="url(#aBlue)"/>
+  <path d="M1084,620 C1150,620 1150,557 1216,557" fill="none" stroke="#3ddc97" stroke-width="2" marker-end="url(#aGreen)"/>
+
+  <!-- ===================== PIE ===================== -->
+  <rect x="60" y="790" width="1480" height="70" rx="14" fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.08)"/>
+  <text x="84" y="821" font-size="15" font-weight="600" fill="#f7f8f8">A diferencia de un honeypot corporativo,</text>
+  <text x="84" y="843" class="t2">flytrap no protege ninguna red interna: es un servidor señuelo independiente que existe sólo para ser atacado y estudiado.</text>
+  <text x="1516" y="832" text-anchor="end" class="mono" font-size="12" fill="#62666d">el atacante cree que entró a un servidor de producción</text>
+</svg>

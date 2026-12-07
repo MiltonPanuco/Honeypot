@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "flytrap-local",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "app.main"],
+      "port": 8765,
+      "env": {"DATA_DIR": "C:/Users/MSI/AppData/Local/Temp/claude/1a46c61d2a6dcf0b/622dd8c9-e0bd-48d3-ac32-7494a78bc858/scratchpad/localdata", "WEB_PORT": "8765", "WEB_HOST": "127.0.0.1", "SSH_HOST": "127.0.0.1", "SSH_PORT": "2299", "TELNET_PORT": "2399", "DASHBOARD_TOKEN": "local", "PUBLIC_URL": "http://localhost:8765/local/", "TRUST_PROXY": "false", "REDIS_PORT": "6399", "MYSQL_PORT": "3399"}
+    }
+  ]
+}
